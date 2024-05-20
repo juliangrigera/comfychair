@@ -1,8 +1,9 @@
-var crypto = require('crypto');
-const hash = crypto.createHash('sha256');
+
 
 class User{
     constructor(fullName, affiliation, email, password){
+        let crypto = require('crypto');
+        const hash = crypto.createHash('sha256');
         this.fullName = fullName;
         this.affiliation = affiliation;
         this.email = email;
