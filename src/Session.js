@@ -1,10 +1,9 @@
 const {Bid, Interests} = require("./Bid");
 
-class Conference{
+class Session{
     constructor(){
         this._name = "";
         this._programCommittee=[];
-        this._chairs=[];
         this._papers=[];
         this._bids=[];
     }
@@ -16,12 +15,6 @@ class Conference{
     };
     reviewers(){
         return this._programCommittee;
-    };
-    chairs(){
-        return this._chairs;
-    };
-    addChair( user ){
-        this._chairs.push(user);
     };
     addReviewer(user){
         this._programCommittee.push(user);
@@ -56,4 +49,4 @@ class Conference{
     }
 }
 
-module.exports = Conference;
+module.exports = Session;
