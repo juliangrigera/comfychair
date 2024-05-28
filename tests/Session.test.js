@@ -36,6 +36,7 @@ describe("A Session", ()=>{
         expect(asse.reviewers()).toHaveLength(1);
     })
     it("should allow paper submissions", ()=>{
+        expect(asse.canSubmit(paper01)).toBe(true);
         asse.submit(paper01);
         expect(asse.papers()).toContain(paper01);
     })
@@ -55,6 +56,10 @@ describe("During the bidding process, a Session", ()=>{
         expect(secondBid).not.toThrow();
         expect(asse.interestFor(paper02, juan)).toBe(Interests.Maybe);
         expect(asse.bids()).toHaveLength(1);
+    })
+    it("should not allow to receive submissions", ()=>{
+        asse.closeSubmissions();
+        expect(asse.canSubmit(paper01)).toBe(false);
     })
     it("should fail to receive submissions", ()=>{
         asse.closeSubmissions();

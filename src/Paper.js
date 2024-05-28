@@ -14,6 +14,9 @@ class Paper{
     reviews(){
         return this._reviews;
     }
+    isValid(){
+        return (this._title !== "") && (this._authors != []);
+    }
     addReview(reviewer, review, score){
         if (this.reviewsCount() < this.constructor.allowedReviews)
             this._reviews.push(new Review(reviewer, review, score));

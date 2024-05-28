@@ -10,6 +10,9 @@ class SessionStage{
     submit(session, paper){
         throw new Error("Cannot submit papers at this stage");
     }
+    canSubmit(session, paper){
+        return false;
+    }
 }
 
 class ReceivingStage extends SessionStage{
@@ -18,6 +21,9 @@ class ReceivingStage extends SessionStage{
     }
     submit(session, paper){
         session._papers.push(paper);
+    }
+    canSubmit(session, paper){
+        return paper.isValid();
     }
 }
 

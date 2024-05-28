@@ -22,7 +22,7 @@ class Session{
         this._programCommittee.push(user);
     }
     canSubmit(paper){
-        return paper.isValid();
+        return  this._stage.canSubmit(this, paper);
     }
     submit(paper){
         this._stage.submit(this, paper)
