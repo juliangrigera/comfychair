@@ -1,4 +1,5 @@
-const Conference = require('./Conference');
+const Session = require('./Session');
 
-jaiio = new Conference();
-console.log(Symbol("test") == Symbol("test"))
+jaiio = new Session();
+console.log(Symbol("test") == Symbol("test"));
+

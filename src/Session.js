@@ -1,4 +1,5 @@
 const {Bid, Interests} = require("./Bid");
+const {ReceivingStage, BiddingStage} = require("./SessionStage");
 
 class Session{
     constructor(){
@@ -6,6 +7,7 @@ class Session{
         this._programCommittee=[];
         this._papers=[];
         this._bids=[];
+        this._stage=new ReceivingStage();
     }
     name(){
         return this._name;
@@ -19,8 +21,11 @@ class Session{
     addReviewer(user){
         this._programCommittee.push(user);
     }
+    canSubmit(paper){
+        return paper.isValid();
+    }
     submit(paper){
-        this._papers.push(paper);
+        this._stage.submit(this, paper)
     }
     papers(){
         return this._papers;
@@ -28,15 +33,14 @@ class Session{
     bids(){
         return this._bids;
     }
+    setStage(stage){
+        this._stage = stage;
+    }
+    closeSubmissions(){
+        this._stage.closeSubmissions(this);
+    }
     enterBid(paper, reviewer, interest){
-        if(this.bidExistsFor(paper, reviewer)){
-            let existing =  this.bidFor(paper, reviewer);
-            existing.setInterest(interest);
-        }
-        else{
-            let bid = new Bid(paper, reviewer, interest);
-            this._bids.push(bid);
-        }
+        this._stage.enterBid(this, paper,reviewer,interest)
     }
     bidExistsFor(paper, reviewer){
         return typeof(this.bidFor(paper, reviewer)) != "undefined";

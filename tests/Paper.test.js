@@ -10,7 +10,7 @@ beforeEach(()=>{
     juan = new User();
     julian = new User();
     matias = new User();
-    paper = new Paper("A Systematic Literature Review","Lorem ispum dolor",[juan, matias],juan);
+    paper = new Paper("A Systematic Literature Review",[juan, matias],juan);
 });
 
 describe("A Paper", ()=>{

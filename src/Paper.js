@@ -1,18 +1,15 @@
 const Review = require("./Review");
 
 class Paper{
-    constructor(title, abstract, authors, correspondingAuthor){
+    constructor(title, authors, correspondingAuthor){
+        if(!authors.includes(correspondingAuthor)) throw new Error("Corresponding author must be an author");
         this._title = title;
-        this._abstract = abstract;
         this._reviews = [];
         this._authors = authors;
         this._correspondingAuthor = correspondingAuthor;
     }
     title(){
         return this._title;
-    }
-    abstract(){
-        return this._abstract;
     }
     reviews(){
         return this._reviews;
