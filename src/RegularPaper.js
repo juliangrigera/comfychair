@@ -8,6 +8,15 @@ class RegularPaper extends Paper{
     abstract(){
         return this._abstract;
     }
+    setAbstract(abstract){
+        this._abstract = abstract;
+    }
+    abstractWordCount(){
+        return this._abstract.trim().split(/\s+/).length;
+    }
+    isValid(){
+        return super.isValid() && (this.abstractWordCount() <= 300)
+    }
 }
 
 module.exports = RegularPaper;

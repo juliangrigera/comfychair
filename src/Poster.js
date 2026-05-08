@@ -1,12 +1,16 @@
 const Paper = require("./Paper");
 
 class Poster extends Paper{
-    constructor(title, authors, correspondingAuthor, sources){
+    constructor(title, authors, correspondingAuthor, attachmentUrl, sourcesUrl){
         super(title, authors, correspondingAuthor);
-        this._sources = sources;
+        this._attachmentUrl = attachmentUrl;
+        this._sourcesUrl = sourcesUrl;
     }
-    sources(){
-        return this._sources;
+    attachmentUrl(){
+        return this._attachmentUrl;
+    }
+    sourcesUrl(){
+        return this._sourcesUrl;
     }
 }
 

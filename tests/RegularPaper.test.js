@@ -21,3 +21,21 @@ describe("A new RegularPaper", ()=>{
         expect(invalid).toThrow();
     })
 })
+
+describe("A RegularPaper", ()=>{
+    it("should only be valid if there are authors, title and <300 words abstract", ()=>{
+        expect(paper01.isValid()).toBeTrue;
+    });
+    it("should be invalid if the abstract exceeds 300 words", ()=>{
+        let abstract = "";
+        for (i=0; i<300; i++) {
+            abstract += "word "
+        };
+        paper01.setAbstract(abstract)
+        expect(paper01.isValid()).toBe(true);
+        abstract += "word ";
+        paper01.setAbstract(abstract)
+        expect(paper01.isValid()).toBe(false);
+    });
+
+})

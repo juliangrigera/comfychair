@@ -1,5 +1,4 @@
 const {Bid, Interests} = require("./Bid");
-const {ReceivingStage, BiddingStage} = require("./SessionStage");
 
 class Session{
     constructor(){
@@ -7,7 +6,7 @@ class Session{
         this._programCommittee=[];
         this._papers=[];
         this._bids=[];
-        this._stage=new ReceivingStage();
+        this._stage="Receiving";
     }
     name(){
         return this._name;
@@ -22,10 +21,18 @@ class Session{
         this._programCommittee.push(user);
     }
     canSubmit(paper){
-        return  this._stage.canSubmit(this, paper);
+        if (this.stage() == "Receiving" )
+            return paper.isValid();
+        else 
+            return false;
     }
     submit(paper){
-        this._stage.submit(this, paper)
+        if (!this.canSubmit(paper)) throw new Error("Cannot submit invalid paper");
+        
+        if (this.stage() == "Receiving" )
+            this._papers.push(paper);
+        else
+            throw new Error("Cannot submit papers at this stage");
     }
     papers(){
         return this._papers;
@@ -33,14 +40,27 @@ class Session{
     bids(){
         return this._bids;
     }
+    stage(){
+        return this._stage;
+    }
     setStage(stage){
         this._stage = stage;
     }
     closeSubmissions(){
-        this._stage.closeSubmissions(this);
+        this.setStage("Bidding");
     }
     enterBid(paper, reviewer, interest){
-        this._stage.enterBid(this, paper,reviewer,interest)
+        if (this.stage() == "Bidding" )
+            if(this.bidExistsFor(paper, reviewer)){
+                let existing =  this.bidFor(paper, reviewer);
+                existing.setInterest(interest);
+            }
+            else{
+                let bid = new Bid(paper, reviewer, interest);
+                this._bids.push(bid);
+            }
+        else
+            throw new Error("Cannot enter bids from the current stage.");
     }
     bidExistsFor(paper, reviewer){
         return typeof(this.bidFor(paper, reviewer)) != "undefined";
